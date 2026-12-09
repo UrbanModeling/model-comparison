@@ -186,17 +186,17 @@ def train_catboost_cv(X: np.ndarray, y: np.ndarray, k_folds: int = 5):
 
 MODELS = {
     # Linear models
-    # 'linear':        train_linear_cv,
-    # 'ridge':         train_ridge_cv,
-    # 'bayesianridge': train_bayesianridge_cv,
-    # 'sgd':           train_sgd_cv,
-    # 'huber':         train_huber_cv,
-    # 'glm':           train_glm_cv,
+    'linear':        train_linear_cv,
+    'ridge':         train_ridge_cv,
+    'bayesianridge': train_bayesianridge_cv,
+    'sgd':           train_sgd_cv,
+    'huber':         train_huber_cv,
+    'glm':           train_glm_cv,
 
     # Tree / ensemble models
-    # 'rf':       train_rf_cv,
-    # 'gbdt':     train_gbdt_cv,
-    # 'adaboost': train_adaboost_cv,
+    'rf':       train_rf_cv,
+    'gbdt':     train_gbdt_cv,
+    'adaboost': train_adaboost_cv,
     'bagging':  train_bagging_cv,
     'histgb':   train_histgb_cv,
 

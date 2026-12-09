@@ -30,7 +30,8 @@ def preprocess(
     """
     # 1. Load the full dataset
     df = pd.read_csv(data_path, encoding="utf-8-sig")
-    print(f"[OK] Raw dataset: {len(df)} records, columns: {list(df.columns)}")
+    print(f"[OK] Raw dataset: {data_path}")
+    print(f"[OK] {len(df)} records, columns: {list(df.columns)}")
 
     # ========== Spatial split ==========
     # 2. Get all unique uids

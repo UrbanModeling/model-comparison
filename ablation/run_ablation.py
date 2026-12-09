@@ -21,7 +21,7 @@ from sklearn.preprocessing import StandardScaler
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_DIR = REPO_ROOT / "data" / "processed"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "data" / "ablation"
-TARGET_COL = "co2_ds"
+TARGET_COL = "co2"
 RANDOM_SEED = 0
 
 IDENTIFIER_VARS = ["uid", "prov_id", "year"]
@@ -175,8 +175,12 @@ def run_model(
 def main() -> None:
     args = parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    train_path = args.data_dir / "merged9_t_train.csv"
-    test_path = args.data_dir / "merged9_t_test.csv"
+    train_path = args.data_dir / "merged_t_train.csv"
+    test_path = args.data_dir / "merged_t_test.csv"
+    if not train_path.exists() or not test_path.exists():
+        raise FileNotFoundError(
+            f"{train_path} not found. Run `python preprocess.py` first."
+        )
     train = pd.read_csv(train_path, encoding="utf-8-sig")
     test = pd.read_csv(test_path, encoding="utf-8-sig")
     validate_columns(train, args.target)

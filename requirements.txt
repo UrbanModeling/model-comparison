@@ -4,6 +4,7 @@ scikit-learn>=1.2
 xgboost>=1.7
 lightgbm>=3.3
 catboost>=1.1
-scikit-elm>=0.21   # skelm: ELMRegressor
+scikit-elm==0.21a0   # skelm: ELMRegressor (only a pre-release exists on PyPI)
+dask[array,dataframe,distributed]>=2023.1   # required by skelm but not declared in its metadata
 joblib>=1.2
 matplotlib>=3.6

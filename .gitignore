@@ -24,3 +24,6 @@ env/
 .vscode/
 .idea/
 .claude/
+
+# Experiment outputs
+data/ablation/

@@ -11,9 +11,16 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import GridSearchCV, KFold
 
+import config
 from src.data import save_dataframe
 from src.evaluation import compute_metrics, export_cv_folds, export_test_metrics
 from src.uncertainty import predict_with_uncertainty
+
+
+def quick_grid(param_grid: dict) -> dict:
+    """Keep at most two values (at 1/4 and 3/4 of each list) per hyperparameter."""
+    return {k: v if len(v) <= 2 else [v[len(v) // 4], v[3 * len(v) // 4]]
+            for k, v in param_grid.items()}
 
 
 def train_model_cv(regressor, param_grid: dict,
@@ -40,6 +47,9 @@ def train_model_cv(regressor, param_grid: dict,
     cv_results : dict
         Raw cv_results_ dict from GridSearchCV.
     """
+    if config.GRID_MODE == 'quick':
+        param_grid = quick_grid(param_grid)
+
     pipe = Pipeline([
         ('scale', StandardScaler()),
         ('reg',   regressor),

@@ -8,20 +8,24 @@ import os
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 BASE_DIR    = os.path.dirname(os.path.abspath(__file__))
-RAW_DATA    = os.path.join(BASE_DIR, "data", "raw",       "merged_data.csv")
+FULL_DATA   = os.path.join(BASE_DIR, "data", "raw",       "merged_data.csv")
+SAMPLE_DATA = os.path.join(BASE_DIR, "data", "sample",    "sample_data.csv")
+# Use the full dataset if present; otherwise fall back to the bundled sample
+# (50 counties x 2001-2020) so the pipeline runs out of the box.
+RAW_DATA    = FULL_DATA if os.path.exists(FULL_DATA) else SAMPLE_DATA
 DATA_DIR    = os.path.join(BASE_DIR, "data", "processed")
 OUTPUT_ROOT = os.path.join(BASE_DIR, "data", "predict")
 
 # ── Data split scales ─────────────────────────────────────────────────────────
 # 's' = spatial split (80/20 by uid), 't' = temporal split (2001-2016 / 2017-2020)
-SCALES = ['t']
+SCALES = ['s', 't']
 
 # ── Target variable ───────────────────────────────────────────────────────────
-TARGET_COL = 'co2'
+TARGET_COL = 'co2'   # 'co2' (NTL-downscaled CEADs, main results) or 'co2_edgar' (EDGAR validation, Fig. S6)
 
 # ── Feature selection ─────────────────────────────────────────────────────────
 # Options: 'mi' (mutual information), 'rf' (random forest), 'pearson', None
-FEATURE_METHODS = ['mi']
+FEATURE_METHODS = [None]
 SELECT_K_LIST   = [20]
 
 # Variable whitelist applied before feature selection.
@@ -39,6 +43,7 @@ SELECTED_FEATURES = [
 
 # ── Training ──────────────────────────────────────────────────────────────────
 K_FOLDS        = 5
-N_BOOTSTRAP    = 20
-DO_UNCERTAINTY = False
+GRID_MODE      = 'quick'  # 'quick': up to 2 values per hyperparameter; 'full': complete grids (Table S2)
+N_BOOTSTRAP    = 5
+DO_UNCERTAINTY = True
 RANDOM_SEED    = 0
