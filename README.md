@@ -82,3 +82,7 @@ If you use this code, please cite:
   doi       = {10.1016/j.eiar.2026.108770}
 }
 ```
+
+## License
+
+MIT License. See `LICENSE`.
